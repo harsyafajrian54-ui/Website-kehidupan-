@@ -1,10 +1,10 @@
 # Kompas Hidup
 
-Ruang refleksi interaktif berisi skenario **pilihan kehidupan**: pilih jawabanmu, baca tanggapannya, dan temukan peta enam dimensi nilaimu. Gratis untuk publik, tanpa server dan tanpa iklan.
+Ruang refleksi interaktif berisi skenario **pilihan kehidupan**: pilih jawabanmu, baca tanggapannya, dan temukan peta enam dimensi nilaimu. Gratis untuk publik dan bisa di-host secara statis (GitHub Pages).
 
 ## Fitur
 
-- Login email + kata sandi (data tersimpan lokal di peramban, tanpa server).
+- Login email + kata sandi (progres tersimpan lokal di peramban).
 - 24 skenario pilihan hidup dalam 6 kategori: Karier, Hubungan, Keuangan, Kesehatan, Pertumbuhan Diri, Etika.
 - Tanggapan/refleksi untuk setiap pilihan + catatan.
 - Peta 6 dimensi nilai: Keberanian, Kebijaksanaan, Empati, Ketekunan, Keseimbangan, Integritas.
@@ -32,9 +32,22 @@ python3 -m http.server 5173
 - **Netlify Drop**: tarik folder ini ke <https://app.netlify.com/drop>.
 - **Cloudflare Pages** / **Vercel**: impor repo tanpa pengaturan build.
 
-## Menyimpan pendaftaran ke Google Sheet (otomatis)
+## Data pendaftar & Excel
 
-Setiap kali pengguna mendaftar, situs otomatis mengirim **nama, email, dan waktu** ke sebuah Google Sheet. Kata sandi **tidak pernah** dikirim.
+Setiap kali pengguna mendaftar, situs otomatis menyimpan **nama, email, waktu, dan sumber**. Kata sandi **tidak pernah** dikirim ke mana pun. Ada dua cara penyimpanan:
+
+### Opsi 2 — Tanpa setup (aktif secara bawaan)
+
+Data disimpan ke layanan JSON gratis (lihat `publicStore` di [`assets/config.js`](assets/config.js)). Untuk melihatnya sebagai Excel:
+
+1. Masuk/daftar di situs, buka **Dasbor**.
+2. Klik **⬇️ Unduh pendaftar (Excel)** — file `.csv` akan terunduh dan bisa dibuka di Excel/Google Sheets.
+
+> ⚠️ **Privasi:** penyimpanan publik ini bisa dibaca siapa pun yang mengetahui `binId`. Cocok untuk sekadar rekap. Untuk data privat, pakai **Opsi 1** di bawah.
+
+### Opsi 1 — Google Sheet pribadi (disarankan)
+
+Setiap pendaftaran dikirim ke Google Sheet milikmu sendiri (bisa langsung diunduh sebagai `.xlsx`).
 
 **Setup sekali saja:**
 
@@ -51,11 +64,13 @@ Setiap kali pengguna mendaftar, situs otomatis mengirim **nama, email, dan waktu
 
 **Mengunduh sebagai Excel:** di Google Sheet pilih **File ▸ Download ▸ Microsoft Excel (.xlsx)**.
 
-> Jika `sheetWebhookUrl` dibiarkan kosong, situs tetap berjalan normal dan hanya menyimpan data di perangkat pengguna.
+> `sheetWebhookUrl` kosong = data hanya masuk ke penyimpanan publik (Opsi 2). Bila diisi = data masuk ke **keduanya**.
 
 ## Struktur
 
 - `index.html` — seluruh halaman (landing, masuk, dasbor, kuis, hasil).
 - `assets/styles.css` — desain tema aurora (gelap/terang).
 - `assets/data.js` — konten: kategori, skenario, tanggapan, dimensi, kutipan.
-- `assets/app.js` — autentikasi, router, logika kuis, dan hasil.
+- `assets/app.js` — autentikasi, router, logika kuis, hasil, dan rekap pendaftar.
+- `assets/config.js` — konfigurasi penyimpanan pendaftar (Google Sheet & penyimpanan publik).
+- `google-apps-script/Code.gs` — kode webhook Google Sheet (Opsi 1).

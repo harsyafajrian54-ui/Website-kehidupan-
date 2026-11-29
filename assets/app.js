@@ -91,6 +91,97 @@
     } catch (e) { /* jangan pernah mengganggu alur pendaftaran */ }
   }
 
+  /* ---------- Penyimpanan pendaftar (publik, tanpa setup) ---------- */
+  // Layanan menyisipkan halaman HTML setelah JSON, jadi ambil objek JSON
+  // pertama yang kurungnya seimbang.
+  function looseJson(text) {
+    const start = String(text).search(/[{[]/);
+    if (start < 0) return null;
+    const open = text[start];
+    const close = open === '{' ? '}' : ']';
+    let depth = 0, inStr = false, esc = false;
+    for (let i = start; i < text.length; i++) {
+      const ch = text[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (ch === '\\') esc = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') { inStr = true; continue; }
+      if (ch === open) depth++;
+      else if (ch === close) {
+        depth--;
+        if (depth === 0) {
+          try { return JSON.parse(text.slice(start, i + 1)); } catch (e) { return null; }
+        }
+      }
+    }
+    return null;
+  }
+
+  const publicStoreCfg = () => (window.KH_CONFIG && window.KH_CONFIG.publicStore) || {};
+
+  async function publicStoreRead() {
+    const ps = publicStoreCfg();
+    if (!ps.apiBase || !ps.binId) return null;
+    const res = await fetch(`${ps.apiBase}/${ps.binId}`, { cache: 'no-store' });
+    return looseJson(await res.text());
+  }
+
+  async function publicStoreAppend(rec) {
+    const ps = publicStoreCfg();
+    if (!ps.enabled || !ps.apiBase || !ps.binId) return;
+    try {
+      const cur = await publicStoreRead();
+      const data = (cur && typeof cur === 'object' && !Array.isArray(cur))
+        ? cur : { app: 'kompas-hidup', records: [] };
+      if (!Array.isArray(data.records)) data.records = [];
+      data.records.push(rec);
+      await fetch(`${ps.apiBase}/${ps.binId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    } catch (e) { /* jangan pernah mengganggu alur pendaftaran */ }
+  }
+
+  // Kirim ke Google Sheet (bila dikonfigurasi) + simpan ke penyimpanan publik.
+  function recordRegistration(payload) {
+    sendToSheet(payload);
+    publicStoreAppend({ n: payload.name, e: payload.email, t: payload.at, s: payload.src || '' });
+  }
+
+  /* ---------- Unduh data pendaftar sebagai Excel (.csv) ---------- */
+  const csvCell = (v) => {
+    const s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+
+  async function exportRegistrations() {
+    if (!current) return;
+    const ps = publicStoreCfg();
+    if (!ps.enabled) { toast('Penyimpanan pendaftar belum diaktifkan.'); return; }
+    toast('Menyiapkan data pendaftar…');
+    let data = null;
+    try { data = await publicStoreRead(); } catch (e) { /* offline */ }
+    const records = (data && Array.isArray(data.records)) ? data.records : [];
+    if (!records.length) { toast('Belum ada data pendaftar.'); return; }
+    const rows = [['No', 'Nama', 'Email', 'Waktu terdaftar', 'Sumber']];
+    records.forEach((r, i) => {
+      rows.push([i + 1, r.n, r.e, r.t ? new Date(r.t).toLocaleString('id-ID') : '', r.s]);
+    });
+    const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pendaftar-kompas-hidup-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    toast(records.length + ' data pendaftar diunduh.');
+  }
+
   /* ---------- Tema ---------- */
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
@@ -216,7 +307,7 @@
       data.first = data.first || new Date().toISOString();
       data.last = new Date().toISOString();
       saveUserData(email, data);
-      sendToSheet({ type: 'register', name: user.name, email: user.email, at: user.created, src: location.host });
+      recordRegistration({ type: 'register', name: user.name, email: user.email, at: user.created, src: location.host });
       finishAuth(user, 'Akun berhasil dibuat. Selamat datang!');
     } else {
       const user = users.find((u) => u.email === email);
@@ -582,6 +673,7 @@
     $$('.tab').forEach((t) => t.addEventListener('click', () => setAuthMode(t.dataset.mode)));
     $('#themeToggle').addEventListener('click', toggleTheme);
     $('#startMix').addEventListener('click', () => startQuiz('campuran'));
+    $('#exportRegs').addEventListener('click', exportRegistrations);
     $('#resetData').addEventListener('click', () => {
       if (!current) return;
       if (!confirm('Hapus semua riwayat refleksimu? Tindakan ini tidak bisa dibatalkan.')) return;
