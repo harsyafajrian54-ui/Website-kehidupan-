@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kompas Hidup — Refleksi Pilihan Kehidupan</title>
+  <meta name="description" content="Kompas Hidup adalah ruang refleksi interaktif berisi skenario pilihan kehidupan: pilih jawabanmu, baca tanggapannya, dan temukan peta nilai dirimu. Gratis untuk publik." />
+  <meta name="theme-color" content="#080b14" />
+  <meta property="og:title" content="Kompas Hidup — Refleksi Pilihan Kehidupan" />
+  <meta property="og:description" content="Pilih, renungkan, dan temukan dimensi nilai dirimu lewat skenario pilihan hidup yang bermakna." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8a5b'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23221005'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Latar aurora -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#/" aria-label="Kompas Hidup, ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 5l2.8 8.2L27 16l-8.2 2.8L16 27l-2.8-8.2L5 16l8.2-2.8z"/></svg>
+        </span>
+        <span class="brand-name">Kompas Hidup</span>
+      </a>
+      <nav class="nav" id="navAuth" aria-label="Navigasi utama"></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= LANDING ================= -->
+    <section class="view active" id="view-landing">
+      <div class="hero" id="top">
+        <span class="eyebrow"><span class="dot"></span> Refleksi interaktif · Gratis untuk publik</span>
+        <h1>Setiap pilihan <span class="grad">membentuk jalan hidupmu.</span></h1>
+        <p class="lede">Jawab skenario pilihan hidup yang nyata, baca <strong>tanggapan</strong> untuk setiap keputusan, lalu temukan peta enam dimensi nilaimu. Bukan ujian benar–salah, melainkan cermin untuk mengenal dirimu lebih dalam.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-cta type="button">Mulai Perjalanan →</button>
+          <a class="btn btn-ghost" href="#how">Lihat cara kerjanya</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">24</div><div class="stat-label">Skenario pilihan hidup</div></div>
+          <div class="stat"><div class="stat-num">6</div><div class="stat-label">Dimensi nilai</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratis &amp; tanpa iklan</div></div>
+        </div>
+      </div>
+
+      <div class="section" id="fitur">
+        <div class="section-head">
+          <span class="kicker">Mengapa Kompas Hidup</span>
+          <h2>Fitur yang benar-benar bermanfaat</h2>
+          <p>Dirancang untuk membantu kamu berpikir jernih, bukan sekadar bermain kuis.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">💬</div>
+            <h3>Tanggapan, bukan vonis</h3>
+            <p>Setiap pilihan mendapat refleksi yang jujur—termasuk sisi baik dan risikonya.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🧭</div>
+            <h3>Peta enam dimensi</h3>
+            <p>Keberanian, kebijaksanaan, empati, ketekunan, keseimbangan, dan integritas.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">📈</div>
+            <h3>Riwayat &amp; progres</h3>
+            <p>Simpan setiap sesi, lihat statistik, dan pantau perkembangan sudut pandangmu.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🔗</div>
+            <h3>Bagikan &amp; unduh</h3>
+            <p>Ekspor hasil refleksimu sebagai ringkasan teks untuk dibagikan atau direnungkan.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🌗</div>
+            <h3>Tema terang &amp; gelap</h3>
+            <p>Nyaman dipakai kapan saja, dengan desain yang responsif di semua perangkat.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3>Privasi terjaga</h3>
+            <p>Semua data tersimpan di perangkatmu sendiri—tanpa server, tanpa pelacakan.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="section" id="how">
+        <div class="section-head">
+          <span class="kicker">Cara Kerja</span>
+          <h2>Tiga langkah sederhana</h2>
+        </div>
+        <div class="grid grid-3 steps">
+          <article class="step"><span class="step-num">1</span><h3>Buat akun</h3><p>Cukup email dan kata sandi untuk menyimpan progresmu secara pribadi.</p></article>
+          <article class="step"><span class="step-num">2</span><h3>Jawab skenario</h3><p>Pilih salah satu kategori atau mode campuran, lalu jawab dengan jujur.</p></article>
+          <article class="step"><span class="step-num">3</span><h3>Renungkan hasil</h3><p>Baca tanggapan tiap pilihan dan lihat peta nilai dirimu.</p></article>
+        </div>
+      </div>
+
+      <div class="section" id="kategori">
+        <div class="section-head">
+          <span class="kicker">Jelajahi</span>
+          <h2>Enam area pilihan hidup</h2>
+          <p>Mulai dari area yang paling dekat dengan hidupmu saat ini.</p>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+
+      <div class="section" style="text-align:center">
+        <div class="card" style="padding:48px 28px">
+          <h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">Siap mengenal dirimu lebih dalam?</h2>
+          <p style="color:var(--muted);max-width:52ch;margin:14px auto 0">Gratis, tanpa iklan, dan bisa dimulai dalam satu menit.</p>
+          <div class="cta-row" style="margin-top:26px">
+            <button class="btn btn-primary" data-cta type="button">Mulai Sekarang →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AUTH ================= -->
+    <section class="view" id="view-auth">
+      <div class="auth-wrap">
+        <div class="card auth-card">
+          <h2 id="authTitle">Selamat datang kembali</h2>
+          <p class="auth-sub" id="authSub">Masuk untuk melanjutkan perjalanan refleksimu.</p>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-mode="login" type="button" role="tab">Masuk</button>
+            <button class="tab" data-mode="register" type="button" role="tab">Daftar</button>
+          </div>
+
+          <form id="authForm" novalidate>
+            <div class="field" id="fieldName" style="display:none">
+              <label class="label" for="authName">Nama</label>
+              <input class="input" id="authName" type="text" autocomplete="name" placeholder="Nama panggilanmu" />
+            </div>
+            <div class="field">
+              <label class="label" for="authEmail">Email</label>
+              <input class="input" id="authEmail" type="email" autocomplete="email" placeholder="nama@email.com" required />
+            </div>
+            <div class="field">
+              <label class="label" for="authPass">Kata Sandi</label>
+              <input class="input" id="authPass" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" required />
+              <p class="hint">Disarankan memakai kata sandi unik yang tidak dipakai di layanan lain.</p>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">
+              <span id="authSubmitText">Masuk</span>
+            </button>
+            <div class="form-msg" id="authMsg" role="alert"></div>
+          </form>
+
+          <div class="auth-note">
+            🔒 <strong>Catatan privasi:</strong> akun dan seluruh data refleksimu disimpan hanya di peramban perangkat ini (localStorage). Tidak ada data yang dikirim ke server mana pun.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DASBOR ================= -->
+    <section class="view" id="view-dash">
+      <div class="dash-head">
+        <div>
+          <span class="kicker">Dasbor</span>
+          <h1>Halo, <span id="dashName">Sahabat</span> 👋</h1>
+        </div>
+        <div class="dash-actions">
+          <button class="btn btn-primary" id="startMix" type="button">🧩 Mulai sesi campuran</button>
+        </div>
+      </div>
+
+      <div class="card quote">
+        <div>
+          <p class="quote-text" id="quoteText">—</p>
+          <p class="quote-by">Kutipan hari ini</p>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="n" id="statSessions">0</div><div class="l">Sesi diselesaikan</div></div>
+        <div class="mini-stat"><div class="n" id="statQuestions">0</div><div class="l">Pertanyaan dijawab</div></div>
+        <div class="mini-stat"><div class="n" id="statDays">0</div><div class="l">Hari aktif</div></div>
+        <div class="mini-stat"><div class="n" id="statTrait">—</div><div class="l">Dimensi dominan</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card panel">
+          <div class="panel-head"><h3>Pilih area refleksi</h3></div>
+          <div class="cat-grid" id="catStartGrid" style="grid-template-columns:repeat(2,1fr)"></div>
+        </div>
+        <div class="card panel">
+          <div class="panel-head">
+            <h3>Riwayat terbaru</h3>
+            <button class="btn btn-ghost btn-sm" id="resetData" type="button">Hapus</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KUIS ================= -->
+    <section class="view" id="view-quiz">
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <span class="quiz-cat" id="quizCat">Memuat…</span>
+          <span class="quiz-count" id="quizCount"></span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Kemajuan kuis"><div class="progress-bar" id="progressFill"></div></div>
+        <div class="card q-card" id="quizCard"></div>
+      </div>
+    </section>
+
+    <!-- ================= HASIL ================= -->
+    <section class="view" id="view-result">
+      <div id="resultBody" class="quiz-shell"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Kompas Hidup · Dibuat untuk refleksi pribadi.</span>
+      <span><a href="#/">Beranda</a> · <a href="#how">Cara Kerja</a> · <a href="#kategori">Kategori</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">Aplikasi ini memerlukan JavaScript untuk berjalan.</p>
+  </noscript>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
