@@ -76,6 +76,21 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
+  /* ---------- Kirim data pendaftaran ke Google Sheet ---------- */
+  async function sendToSheet(payload) {
+    const cfg = window.KH_CONFIG || {};
+    const url = (cfg.sheetWebhookUrl || '').trim();
+    if (!url) return; // belum dikonfigurasi — lewati dengan aman
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors', // hindari preflight CORS; kirim lalu lupakan
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, secret: cfg.sheetSecret || '' }),
+      });
+    } catch (e) { /* jangan pernah mengganggu alur pendaftaran */ }
+  }
+
   /* ---------- Tema ---------- */
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
@@ -201,6 +216,7 @@
       data.first = data.first || new Date().toISOString();
       data.last = new Date().toISOString();
       saveUserData(email, data);
+      sendToSheet({ type: 'register', name: user.name, email: user.email, at: user.created, src: location.host });
       finishAuth(user, 'Akun berhasil dibuat. Selamat datang!');
     } else {
       const user = users.find((u) => u.email === email);
@@ -210,6 +226,9 @@
       const data = getUserData(email);
       data.last = new Date().toISOString();
       saveUserData(email, data);
+      if (window.KH_CONFIG && window.KH_CONFIG.sendOnLogin) {
+        sendToSheet({ type: 'login', name: user.name, email: user.email, at: data.last, src: location.host });
+      }
       finishAuth(user, 'Berhasil masuk. Selamat kembali!');
     }
   }
