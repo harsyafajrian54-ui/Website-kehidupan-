@@ -244,7 +244,7 @@
       box.innerHTML = `
         <a class="nav-link hide-sm" href="#how">Cara Kerja</a>
         <a class="nav-link hide-sm" href="#kategori">Kategori</a>
-        <button class="btn btn-primary btn-sm" id="navLogin" type="button">Masuk / Daftar</button>`;
+        <button class="btn btn-primary btn-sm" id="navLogin" type="button">Masuk</button>`;
       $('#navLogin').addEventListener('click', () => { location.hash = '#/masuk'; });
     }
   }
@@ -263,31 +263,13 @@
   }
 
   /* ---------- Autentikasi ---------- */
-  let authMode = 'login';
-
-  function setAuthMode(mode) {
-    authMode = mode;
-    $$('.tab').forEach((t) => t.classList.toggle('active', t.dataset.mode === mode));
-    $('#fieldName').style.display = mode === 'register' ? '' : 'none';
-    $('#authName').required = mode === 'register';
-    $('#authSubmitText').textContent = mode === 'register' ? 'Buat Akun' : 'Masuk';
-    $('#authTitle').textContent = mode === 'register' ? 'Buat akun baru' : 'Selamat datang kembali';
-    $('#authSub').textContent = mode === 'register'
-      ? 'Gratis dan tanpa iklan. Buat akun untuk menyimpan progres refleksimu.'
-      : 'Masuk untuk melanjutkan perjalanan refleksimu.';
-    hideMsg();
-  }
-
   function showMsg(text, type) {
     const m = $('#authMsg');
     m.textContent = text;
     m.className = 'form-msg show ' + (type || 'error');
   }
-  function hideMsg() { const m = $('#authMsg'); m.className = 'form-msg'; }
-
   async function onAuthSubmit(e) {
     e.preventDefault();
-    const name = $('#authName').value.trim();
     const email = $('#authEmail').value.trim().toLowerCase();
     const pass = $('#authPass').value;
 
@@ -295,33 +277,33 @@
     if (pass.length < 6) return showMsg('Kata sandi minimal 6 karakter.');
 
     const users = getUsers();
+    const existing = users.find((u) => u.email === email);
 
-    if (authMode === 'register') {
-      if (name.length < 2) return showMsg('Nama minimal 2 karakter.');
-      if (users.some((u) => u.email === email)) return showMsg('Email ini sudah terdaftar. Silakan masuk.');
-      const salt = randHex(8);
-      const hash = await hashPassword(pass, salt);
-      const user = { id: uid(), name, email, salt, hash, created: new Date().toISOString() };
-      users.push(user); saveUsers(users);
-      const data = getUserData(email);
-      data.first = data.first || new Date().toISOString();
-      data.last = new Date().toISOString();
-      saveUserData(email, data);
-      recordRegistration({ type: 'register', name: user.name, email: user.email, at: user.created, src: location.host });
-      finishAuth(user, 'Akun berhasil dibuat. Selamat datang!');
-    } else {
-      const user = users.find((u) => u.email === email);
-      if (!user) return showMsg('Email belum terdaftar. Coba daftar dulu.');
-      const hash = await hashPassword(pass, user.salt);
-      if (hash !== user.hash) return showMsg('Kata sandi salah. Coba lagi.');
+    // Sudah punya akun → masuk.
+    if (existing) {
+      const hash = await hashPassword(pass, existing.salt);
+      if (hash !== existing.hash) return showMsg('Kata sandi salah. Coba lagi.');
       const data = getUserData(email);
       data.last = new Date().toISOString();
       saveUserData(email, data);
       if (window.KH_CONFIG && window.KH_CONFIG.sendOnLogin) {
-        sendToSheet({ type: 'login', name: user.name, email: user.email, at: data.last, src: location.host });
+        sendToSheet({ type: 'login', name: existing.name, email: existing.email, at: data.last, src: location.host });
       }
-      finishAuth(user, 'Berhasil masuk. Selamat kembali!');
+      return finishAuth(existing, 'Berhasil masuk. Selamat kembali!');
     }
+
+    // Email baru → buat akun otomatis (tanpa bagian pendaftaran terpisah).
+    const salt = randHex(8);
+    const hash = await hashPassword(pass, salt);
+    const name = email.split('@')[0];
+    const user = { id: uid(), name, email, salt, hash, created: new Date().toISOString() };
+    users.push(user); saveUsers(users);
+    const data = getUserData(email);
+    data.first = data.first || new Date().toISOString();
+    data.last = new Date().toISOString();
+    saveUserData(email, data);
+    recordRegistration({ type: 'register', name: user.name, email: user.email, at: user.created, src: location.host });
+    finishAuth(user, 'Akun dibuat. Selamat datang!');
   }
 
   function finishAuth(user, msg) {
@@ -670,7 +652,6 @@
   /* ---------- Inisialisasi ---------- */
   function bindStatic() {
     $('#authForm').addEventListener('submit', onAuthSubmit);
-    $$('.tab').forEach((t) => t.addEventListener('click', () => setAuthMode(t.dataset.mode)));
     $('#themeToggle').addEventListener('click', toggleTheme);
     $('#startMix').addEventListener('click', () => startQuiz('campuran'));
     $('#exportRegs').addEventListener('click', exportRegistrations);

@@ -34,7 +34,7 @@ python3 -m http.server 5173
 
 ## Data pendaftar & Excel
 
-Setiap kali pengguna mendaftar, situs otomatis menyimpan **nama, email, waktu, dan sumber**. Kata sandi **tidak pernah** dikirim ke mana pun. Ada dua cara penyimpanan:
+Saat pengguna **pertama kali masuk** (akun dibuat otomatis dari email + kata sandi), situs menyimpan **nama, email, waktu, dan sumber**. Kata sandi **tidak pernah** dikirim ke mana pun. Ada dua cara penyimpanan:
 
 ### Opsi 2 — Tanpa setup (aktif secara bawaan)
 

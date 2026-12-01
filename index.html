@@ -103,7 +103,7 @@
           <h2>Tiga langkah sederhana</h2>
         </div>
         <div class="grid grid-3 steps">
-          <article class="step"><span class="step-num">1</span><h3>Buat akun</h3><p>Cukup email dan kata sandi untuk menyimpan progresmu secara pribadi.</p></article>
+          <article class="step"><span class="step-num">1</span><h3>Masuk dengan email</h3><p>Cukup email dan kata sandi—akunmu dibuat otomatis untuk menyimpan progresmu secara pribadi.</p></article>
           <article class="step"><span class="step-num">2</span><h3>Jawab skenario</h3><p>Pilih salah satu kategori atau mode campuran, lalu jawab dengan jujur.</p></article>
           <article class="step"><span class="step-num">3</span><h3>Renungkan hasil</h3><p>Baca tanggapan tiap pilihan dan lihat peta nilai dirimu.</p></article>
         </div>
@@ -136,16 +136,7 @@
           <h2 id="authTitle">Selamat datang kembali</h2>
           <p class="auth-sub" id="authSub">Masuk untuk melanjutkan perjalanan refleksimu.</p>
 
-          <div class="tabs" role="tablist">
-            <button class="tab active" data-mode="login" type="button" role="tab">Masuk</button>
-            <button class="tab" data-mode="register" type="button" role="tab">Daftar</button>
-          </div>
-
           <form id="authForm" novalidate>
-            <div class="field" id="fieldName" style="display:none">
-              <label class="label" for="authName">Nama</label>
-              <input class="input" id="authName" type="text" autocomplete="name" placeholder="Nama panggilanmu" />
-            </div>
             <div class="field">
               <label class="label" for="authEmail">Email</label>
               <input class="input" id="authEmail" type="email" autocomplete="email" placeholder="nama@email.com" required />
@@ -155,14 +146,12 @@
               <input class="input" id="authPass" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" required />
               <p class="hint">Disarankan memakai kata sandi unik yang tidak dipakai di layanan lain.</p>
             </div>
-            <button class="btn btn-primary btn-block" type="submit">
-              <span id="authSubmitText">Masuk</span>
-            </button>
+            <button class="btn btn-primary btn-block" type="submit">Masuk</button>
             <div class="form-msg" id="authMsg" role="alert"></div>
           </form>
 
           <div class="auth-note">
-            🔒 <strong>Catatan privasi:</strong> kata sandi &amp; seluruh hasil refleksimu tersimpan hanya di peramban perangkat ini (localStorage). Saat mendaftar, <strong>nama &amp; email</strong> dikirim ke daftar pendaftar agar bisa direkap oleh pengelola.
+            🔒 <strong>Catatan privasi:</strong> kata sandi &amp; seluruh hasil refleksimu tersimpan hanya di peramban perangkat ini (localStorage). Saat pertama kali masuk, <strong>nama &amp; email</strong> dikirim ke daftar pendaftar agar bisa direkap oleh pengelola.
           </div>
         </div>
       </div>
